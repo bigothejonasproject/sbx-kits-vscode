@@ -42,7 +42,10 @@ credentials:
   # RCBO parish app: the proxy sends the Entra client ID and secret as HTTP
   # Basic auth on token requests, so the secret never enters the sandbox.
   # Secret value: base64 of "<client-id>:<client-secret>".
-  - service: rcbo-entra
+  # sbx only stores secrets for its built-in services, so this borrows the
+  # unused "groq" service name: sbx secret set groq --sandbox <name> -t ...
+  # Don't also use a real Groq key in a sandbox from this kit.
+  - service: groq
     apiKey:
       name: RCBO_ENTRA_BASIC
       inject:
