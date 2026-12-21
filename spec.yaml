@@ -27,6 +27,9 @@ permissions:
       - global.rel.tunnels.api.visualstudio.com:443
       - "*.rel.tunnels.api.visualstudio.com:443"
       - github.com:443
+      # RCBO parish app: Entra ID token endpoint + RCBO directory API
+      - login.microsoftonline.com:443
+      - apps.rcbo.org:443
 
 credentials:
   - service: anthropic
@@ -36,6 +39,16 @@ credentials:
         - domain: api.anthropic.com
           header: x-api-key
           format: "%s"
+  # RCBO parish app: the proxy sends the Entra client ID and secret as HTTP
+  # Basic auth on token requests, so the secret never enters the sandbox.
+  # Secret value: base64 of "<client-id>:<client-secret>".
+  - service: rcbo-entra
+    apiKey:
+      name: RCBO_ENTRA_BASIC
+      inject:
+        - domain: login.microsoftonline.com
+          header: Authorization
+          format: "Basic %s"
 
 agentInstructions:
   filename: CLAUDE.md
