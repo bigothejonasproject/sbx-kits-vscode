@@ -19,7 +19,8 @@ sbx login
 echo "$ANTHROPIC_API_KEY" | sbx secret set -g anthropic
 
 # 3. Launch — pulls the kit + image automatically, no clone needed
-sbx run claude-vscode . --kit docker.io/ajeetraina777/sbx-vscode-kit:latest
+#    (a sandbox kit goes in the agent position; --kit only takes mixins)
+sbx run docker.io/oiradoc/sbx-vscode-kit:latest .
 ```
 
 Then:
@@ -39,7 +40,7 @@ Claude Code is already installed, sign in with your Claude account and start bui
 ## Prefer to clone?
 
 ```bash
-git clone https://github.com/ajeetraina/sbx-kits-vscode
+git clone https://github.com/bigothejonasproject/sbx-kits-vscode
 cd sbx-kits-vscode
 ./sbx-vscode ~/your/project      # helper: creates the sandbox + starts the tunnel
 ```
@@ -49,7 +50,7 @@ The `sbx-vscode` helper names the sandbox `claude-<dir>` and re-attaches if it a
 ## Troubleshooting
 
 - **No device code appears** — the sandbox can't reach `github.com`; check `sbx login` succeeded.
-- **`code: command not found`** — bad image build; re-pull `ajeetraina777/sbx-vscode:latest`.
+- **`code: command not found`** — bad image build; re-pull `oiradoc/sbx-vscode:latest`.
 - **Tunnel blocked by network policy** (`403 … Blocked by network policy`) — you're on a **governed** sbx setup; see below.
 
 <details>
@@ -80,14 +81,15 @@ sbx run --name <sandbox>
 <details>
 <summary><b>Build & publish it yourself</b></summary>
 
-The kit references the image `ajeetraina777/sbx-vscode` and is published as an OCI artifact `ajeetraina777/sbx-vscode-kit`. To build/publish your own, see **[DOCKERHUB.md](DOCKERHUB.md)**. Validate the kit anytime with `sbx kit validate .`.
+The kit references the image `oiradoc/sbx-vscode` and is published as an OCI artifact `oiradoc/sbx-vscode-kit`. CI ([`.github/workflows/build.yml`](.github/workflows/build.yml)) rebuilds and republishes both on every push to `main`. To build/publish your own, see **[DOCKERHUB.md](DOCKERHUB.md)**. Validate the kit anytime with `sbx kit validate .`.
 
-> `sbx --kit` needs the full registry host (`docker.io/…`) — a bare `ajeetraina777/…` reference fails with `dial tcp: lookup ajeetraina777: no such host`.
+> Kit references need the full registry host (`docker.io/…`) — a bare `oiradoc/…` reference fails with `dial tcp: lookup oiradoc: no such host`.
 
 </details>
 
 ## Links
 
-- Image: [`ajeetraina777/sbx-vscode`](https://hub.docker.com/r/ajeetraina777/sbx-vscode)
-- Kit artifact: `docker.io/ajeetraina777/sbx-vscode-kit:latest`
+- Image: [`oiradoc/sbx-vscode`](https://hub.docker.com/r/oiradoc/sbx-vscode)
+- Kit artifact: `docker.io/oiradoc/sbx-vscode-kit:latest`
+- RCBO parish app credentials setup: [docs/rcbo-entra-credentials.md](docs/rcbo-entra-credentials.md)
 - Docker Sandboxes docs: <https://docs.docker.com/ai/sandboxes/>
